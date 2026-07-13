@@ -86,3 +86,146 @@ html {
 .animate-bounce {
   animation: bounce 2s ease-in-out infinite;
 }
+
+/* ── Splash Screen ── */
+
+/* Card entrance */
+.splash-card-enter {
+  animation: cardEnter 1s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+}
+
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Corner flourishes */
+.splash-corner {
+  opacity: 0;
+  animation: cornerIn 0.8s ease-out 0.8s forwards;
+}
+
+@keyframes cornerIn {
+  to { opacity: 1; }
+}
+
+/* Staggered text reveals inside the card */
+.splash-text-1 {
+  opacity: 0;
+  transform: translateY(8px);
+  animation: splashTextIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) 1.2s forwards;
+}
+.splash-text-2 {
+  opacity: 0;
+  transform: translateY(8px);
+  animation: splashTextIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) 1.5s forwards;
+}
+.splash-text-3 {
+  opacity: 0;
+  transform: translateY(10px) scale(0.97);
+  animation: splashNamesIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) 1.8s forwards;
+}
+.splash-text-4 {
+  opacity: 0;
+  transform: translateY(6px);
+  animation: splashTextIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) 2.3s forwards;
+}
+
+@keyframes splashTextIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes splashNamesIn {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Wax seal entrance */
+.splash-seal {
+  opacity: 0;
+  animation: sealIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) 1.0s forwards;
+}
+
+@keyframes sealIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
+}
+
+/* Seal idle glow */
+.splash-seal-glow > div {
+  animation: sealGlow 3s ease-in-out infinite;
+}
+
+@keyframes sealGlow {
+  0%, 100% { box-shadow: 0 4px 12px rgba(46, 1, 12, 0.4), inset 0 -2px 4px rgba(0, 0, 0, 0.3), inset 0 2px 4px rgba(255, 178, 188, 0.2), 0 0 0 0 rgba(142, 74, 85, 0); }
+  50%      { box-shadow: 0 4px 12px rgba(46, 1, 12, 0.4), inset 0 -2px 4px rgba(0, 0, 0, 0.3), inset 0 2px 4px rgba(255, 178, 188, 0.2), 0 0 0 10px rgba(142, 74, 85, 0); }
+}
+
+/* Tap prompt pulse */
+.splash-prompt-pulse {
+  animation: promptPulse 2s ease-in-out infinite;
+}
+
+@keyframes promptPulse {
+  0%, 100% { opacity: 0.5; }
+  50%      { opacity: 1; }
+}
+
+/* ── Opening sequence ── */
+
+/* Seal breaks and fades */
+.splash-seal-break {
+  animation: sealBreak 0.5s cubic-bezier(0.55, 0, 1, 0.45) forwards !important;
+}
+
+@keyframes sealBreak {
+  0%   { opacity: 1; transform: translateX(-50%) scale(1); }
+  50%  { opacity: 0.6; transform: translateX(-50%) scale(1.3); }
+  100% { opacity: 0; transform: translateX(-50%) scale(1.5); }
+}
+
+/* Envelope flap swings down behind */
+.splash-flap-open {
+  animation: flapSwing 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s forwards;
+}
+
+@keyframes flapSwing {
+  0%   { transform: rotateX(0deg); }
+  100% { transform: rotateX(-180deg); }
+}
+
+/* Card + envelope exit together */
+.splash-card-exit {
+  animation: cardExit 1.0s cubic-bezier(0.55, 0, 0.15, 1) 0.6s forwards;
+}
+
+@keyframes cardExit {
+  0%   { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-60px) scale(1.03); }
+}
+
+/* Background fades out */
+.splash-bg-fade > div:first-child {
+  animation: bgFade 1.0s cubic-bezier(0.55, 0, 0.15, 1) 0.8s forwards;
+}
+
+@keyframes bgFade {
+  to { opacity: 0; }
+}
